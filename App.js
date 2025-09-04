@@ -18,6 +18,7 @@ import SettingsScreen from './src/screens/SettingsScreen';
 import CarbonCalculatorScreen from './src/screens/CarbonCalculatorScreen';
 import VerificationDashboardScreen from './src/screens/VerificationDashboardScreen';
 import PartnersScreen from './src/screens/PartnersScreen';
+import BiomassScreen from './src/screens/BiomassScreen';
 import { colors } from './src/styles/colors';
 import CalmTabBar from './src/components/CalmTabBar';
 import { useTranslation } from './src/localization/translations';
@@ -88,6 +89,8 @@ function TabNavigator() {
                         iconName = focused ? 'library' : 'library-outline';
                     } else if (route.name === 'Carbon') {
                         iconName = focused ? 'leaf' : 'leaf-outline';
+                    } else if (route.name === 'Biomass') {
+                        iconName = focused ? 'flame' : 'flame-outline';
                     } else if (route.name === 'Settings') {
                         iconName = focused ? 'settings' : 'settings-outline';
                     }
@@ -112,6 +115,11 @@ function TabNavigator() {
                 name="Carbon"
                 component={CarbonStack}
                 options={{ tabBarLabel: 'Carbon' }}
+            />
+            <Tab.Screen
+                name="Biomass"
+                component={BiomassScreen}
+                options={{ tabBarLabel: 'Biomass' }}
             />
             <Tab.Screen 
                 name="Settings" 
